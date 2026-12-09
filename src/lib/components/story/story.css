@@ -1,4 +1,28 @@
-/* Story grid
+/* Theme */
+
+@theme {
+	--color-story: #433574;
+	--color-text: var(--color-black);
+	--color-background: var(--color-white);
+
+	--color-accent: #94b1ff;
+	--color-accent-dark: #415daa;
+
+	--color-type-exhibition: #ff9950;
+	--color-type-exhibition-dark: #d15700;
+}
+
+[data-type='4835'] {
+	--color-accent: var(--color-type-exhibition);
+	--color-accent-dark: var(--color-type-exhibition-dark);
+}
+
+::selection {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 70%);
+	color: inherit;
+}
+
+/* Grid
  *
  * Named spans (use the col-* utilities below):
  *   text   – reading column (x 150, w 750)
@@ -22,13 +46,13 @@
 	display: grid;
 	grid-template-columns:
 		[full-start] minmax(var(--story-pad), calc(var(--story-left) - var(--story-bleed)))
-		[wide-start] var(--story-bleed)
+		[wide-start header-start] var(--story-bleed)
 		[main-start text-start] minmax(0, var(--story-text))
 		[text-end] var(--story-gap)
 		[margin-start] minmax(0, var(--story-margin))
 		[margin-end main-end] var(--story-bleed)
 		[wide-end] minmax(var(--story-pad), 1fr)
-		[full-end];
+		[full-end header-end];
 }
 
 @media (width < 48rem) {
@@ -51,6 +75,9 @@
 	grid-template-columns: subgrid;
 }
 
+@utility col-header {
+	grid-column: header;
+}
 @utility col-text {
 	grid-column: text;
 }
@@ -65,4 +92,12 @@
 }
 @utility col-full {
 	grid-column: full;
+}
+
+/* Components */
+.story-card:hover dither-dither::part(dither) {
+	display: none;
+}
+.story-card:hover dither-dither::part(original) {
+	display: block;
 }

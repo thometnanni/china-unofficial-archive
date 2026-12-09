@@ -1,0 +1,68 @@
+/* Story grid
+ *
+ * Named spans (use the col-* utilities below):
+ *   text   – reading column (x 150, w 750)
+ *   margin – marginalia (75 gap, w 350)
+ *   main   – text + margin
+ *   wide   – main ± bleed (50)
+ *   full   – edge to edge
+ *
+ * Left-anchored: the left track is capped, extra width goes to the right.
+ * Below xl the margin collapses (main = text), below md the bleed collapses (wide = text).
+ */
+
+.story-grid {
+	--story-pad: 1rem;
+	--story-left: 150px;
+	--story-bleed: 50px;
+	--story-text: 750px;
+	--story-gap: 0px;
+	--story-margin: 0px;
+
+	display: grid;
+	grid-template-columns:
+		[full-start] minmax(var(--story-pad), calc(var(--story-left) - var(--story-bleed)))
+		[wide-start] var(--story-bleed)
+		[main-start text-start] minmax(0, var(--story-text))
+		[text-end] var(--story-gap)
+		[margin-start] minmax(0, var(--story-margin))
+		[margin-end main-end] var(--story-bleed)
+		[wide-end] minmax(var(--story-pad), 1fr)
+		[full-end];
+}
+
+@media (width < 48rem) {
+	.story-grid {
+		--story-left: var(--story-pad);
+		--story-bleed: 0px;
+	}
+}
+
+@media (width >= 80rem) {
+	.story-grid {
+		--story-gap: 75px;
+		--story-margin: 350px;
+	}
+}
+
+.story-block {
+	grid-column: full;
+	display: grid;
+	grid-template-columns: subgrid;
+}
+
+@utility col-text {
+	grid-column: text;
+}
+@utility col-margin {
+	grid-column: margin;
+}
+@utility col-main {
+	grid-column: main;
+}
+@utility col-wide {
+	grid-column: wide;
+}
+@utility col-full {
+	grid-column: full;
+}

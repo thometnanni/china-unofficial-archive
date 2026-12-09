@@ -13,6 +13,8 @@
 @import '@ibm/plex-sans-tc/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css';
 @import '@ibm/plex-sans-tc/fonts/split/woff2/hinted/IBMPlexSansTC-Medium.css';
 
+@import './lib/components/story/story.css';
+
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 

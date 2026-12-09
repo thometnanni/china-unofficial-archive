@@ -1,4 +1,5 @@
 <script>
+	let { data } = $props();
 </script>
 
-<div>Gallery</div>
+<div class="col-wide">Gallery {data?.title ?? ''}</div>

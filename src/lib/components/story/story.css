@@ -8,13 +8,30 @@
 	--color-accent: #94b1ff;
 	--color-accent-dark: #415daa;
 
+	--color-type-base: #94b1ff;
+	--color-type-base-dark: #415daa;
+
 	--color-type-exhibition: #ff9950;
 	--color-type-exhibition-dark: #d15700;
+
+	--color-type-periodical: #3ac7f3;
+	--color-type-periodical-dark: #0083ac;
+}
+
+[data-type] {
+	--color-accent: var(--color-type-base);
+	--color-accent-dark: var(--color-type-base-dark);
 }
 
 [data-type='4835'] {
 	--color-accent: var(--color-type-exhibition);
 	--color-accent-dark: var(--color-type-exhibition-dark);
+}
+
+[data-type='4184'],
+[data-type='4561'] {
+	--color-accent: var(--color-type-periodical);
+	--color-accent-dark: var(--color-type-periodical-dark);
 }
 
 ::selection {
@@ -75,6 +92,10 @@
 	grid-template-columns: subgrid;
 }
 
+.story-block + .story-block {
+	margin-top: calc(var(--spacing) * 15);
+}
+
 @utility col-header {
 	grid-column: header;
 }
@@ -94,6 +115,59 @@
 	grid-column: full;
 }
 
+/* Text block */
+.story-text p + p {
+	margin-top: 1em;
+}
+.story-text .paragraphs a {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 75%);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.story-text .paragraphs a:hover {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+}
+
+.story-text em {
+	font-style: normal;
+	background-color: color-mix(in srgb, var(--color-accent), transparent 75%);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.story-anchor {
+	display: inline-block;
+	width: 0.4em;
+	height: 0.4em;
+	margin-left: 0.15em;
+	border-radius: 50%;
+	background: var(--color-accent);
+	vertical-align: 0.1em;
+}
+/* with connectors, the path's circle marks the footnote: the anchor becomes an
+   invisible, text-high point so its top lines up like a link's */
+@media (width >= 80rem) {
+	.story-anchor {
+		width: 0;
+		height: 1em;
+		margin: 0;
+		background: none;
+		vertical-align: text-top;
+	}
+}
+.story-connectors {
+	overflow: visible;
+}
+.story-connectors path {
+	fill: none;
+	stroke: var(--color-accent);
+	stroke-width: 1;
+}
+.story-connectors circle {
+	fill: var(--color-accent);
+}
+
 /* Components */
 .story-card:hover dither-dither::part(dither) {
 	display: none;
@@ -101,3 +175,6 @@
 .story-card:hover dither-dither::part(original) {
 	display: block;
 }
+/* .story-card:hover dither-dither {
+	z-index: 10;
+} */

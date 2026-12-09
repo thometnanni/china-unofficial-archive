@@ -41,6 +41,8 @@
 		"@inlang/paraglide-js": "^2.0.0",
 		"@krisenstab/dither-dither": "^2.3.0",
 		"isomorphic-dompurify": "^3.19.0",
+		"mdast-util-from-markdown": "^2.1.0",
+		"micromark-core-commonmark": "^2.0.4",
 		"pdfjs-dist": "^5.4.149"
 	},
 	"imports": {

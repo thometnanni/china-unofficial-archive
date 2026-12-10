@@ -1,11 +1,19 @@
 <script>
+	import Card from '../components/Card.svelte';
+
 	let { data } = $props();
+
+	let inline = $derived(data.media?.type === 'image' || data.media?.type === 'video');
 </script>
 
+<!-- the tinted background is for inline images/videos; the card brings its own -->
 <section
-	class="col-text bg-accent/10"
-	class:col-wide={data.layout === 'wider'}
-	class:col-full={data.layout === 'full'}
+	class={[
+		'col-text',
+		inline && 'bg-accent/10',
+		data.layout === 'wider' && 'col-wide',
+		data.layout === 'full' && 'col-full'
+	]}
 >
 	{#if data.media?.type === 'image'}
 		<img src="{data.media.url}?imagesize=inline" alt={data.media.alt} />
@@ -14,24 +22,15 @@
 		<video src="{data.media.url}?imagesize=inline"></video>
 		<!-- {:else if data.media?.type === 'pdf'} -->
 	{:else if data.media}
-		<!-- anything else (pdf, …): thumbnail left, title and description right, linking to the file -->
-		<a href={data.media.url} target="_blank" rel="noopener" class="flex items-start gap-5 p-3">
-			{#if data.media.thumbnail}
-				<img
-					src={data.media.thumbnail}
-					alt=""
-					class="w-40 shrink-0 border border-accent/30"
-					loading="lazy"
-				/>
+		<Card href={data.media.url} thumbnail={data.media.thumbnail} external>
+			{#if data.media.title}
+				<h1 class="text-xl font-medium">{data.media.title}</h1>
 			{/if}
-			<div class="min-w-0">
-				{#if data.media.title}
-					<div class="text-xl font-medium">{data.media.title}</div>
-				{/if}
-				{#if data.media.description}
-					<p class="mt-1 text-pretty">{data.media.description}</p>
-				{/if}
-			</div>
-		</a>
+			{#if data.media.description}
+				<p class="text-pretty text-accent group-hover:text-accent-dark">
+					{data.media.description}
+				</p>
+			{/if}
+		</Card>
 	{/if}
 </section>

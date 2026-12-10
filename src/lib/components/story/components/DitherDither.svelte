@@ -13,6 +13,11 @@
 		dark = read('--color-story') ?? dark;
 		light = read('--color-accent');
 		await import('@krisenstab/dither-dither');
+		// Safari can miss upgrading elements Svelte created before the definition
+		// existed (e.g. the client-only gradient on a cold load) — upgrade explicitly.
+		// whenDefined: the module has a top-level await, so import() alone isn't a guarantee
+		await customElements.whenDefined('dither-dither');
+		if (el) customElements.upgrade(el);
 	});
 </script>
 

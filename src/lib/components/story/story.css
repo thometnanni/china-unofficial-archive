@@ -58,11 +58,13 @@
  *   text   – reading column (x 150, w 750)
  *   margin – marginalia (75 gap, w 350)
  *   main   – text + margin
- *   wide   – main ± bleed (50)
+ *   wide   – main + bleed (50) on the left
  *   full   – edge to edge
  *
- * Left-anchored: the left track is capped, extra width goes to the right.
- * Below xl the margin collapses (main = text), below md the bleed collapses (wide = text).
+ * Outer tracks: the left one is never wider than the right one. While space is short
+ * the content is centred (both outer tracks equal, down to --story-pad); once the left
+ * track reaches its cap (x 150 for the text), extra width goes to the right.
+ * Below md the bleed, gap and margin collapse (wide = main = text).
  */
 
 .story-grid {
@@ -70,18 +72,32 @@
 	--story-left: 150px;
 	--story-bleed: 50px;
 	--story-text: 750px;
-	--story-gap: 0px;
-	--story-margin: 0px;
+	/* text–marginalia gap: 75px from 1280px (xl) up, shrinking linearly to 50px at 768px (md);
+	   100% is the grid's width (resolved where the variable is used, in the grid template) */
+	--story-gap: clamp(50px, 50px + (100% - 768px) * (75 - 50) / (1280 - 768), 75px);
+	/* marginalia: 350px from 1280px up, shrinking linearly to 250px at 768px (same as the gap) */
+	--story-margin: clamp(250px, 250px + (100% - 768px) * (350 - 250) / (1280 - 768), 350px);
+
+	/* everything between the two outer tracks, at full size */
+	--story-content: calc(
+		var(--story-bleed) + var(--story-text) + var(--story-gap) + var(--story-margin)
+	);
+	/* left track: half the leftover space (so it matches the right track), at least the
+	   padding, at most the left offset – only then does the extra width go to the right */
+	--story-outer: clamp(
+		var(--story-pad),
+		(100% - var(--story-content)) / 2,
+		var(--story-left) - var(--story-bleed)
+	);
 
 	display: grid;
 	grid-template-columns:
-		[full-start] minmax(var(--story-pad), calc(var(--story-left) - var(--story-bleed)))
+		[full-start] var(--story-outer)
 		[wide-start header-start] var(--story-bleed)
 		[main-start text-start] minmax(0, var(--story-text))
 		[text-end] var(--story-gap)
 		[margin-start] minmax(0, var(--story-margin))
-		[margin-end main-end] var(--story-bleed)
-		[wide-end] minmax(var(--story-pad), 1fr)
+		[margin-end main-end wide-end] minmax(var(--story-pad), 1fr)
 		[full-end header-end];
 }
 
@@ -89,13 +105,8 @@
 	.story-grid {
 		--story-left: var(--story-pad);
 		--story-bleed: 0px;
-	}
-}
-
-@media (width >= 80rem) {
-	.story-grid {
-		--story-gap: 75px;
-		--story-margin: 350px;
+		--story-gap: 0px;
+		--story-margin: 0px;
 	}
 }
 

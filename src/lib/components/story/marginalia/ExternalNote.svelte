@@ -2,9 +2,12 @@
 	let { data } = $props();
 </script>
 
-<a href={data.url} target="_blank" rel="noopener" class="block text-sm">
+<a href={data.url} target="_blank" rel="noopener" class="block bg-accent-dark p-2 text-sm">
 	{#if data.siteName}
-		<div class="text-accent-dark">{data.siteName}</div>
+		<section class="flex justify-between gap-5 text-white">
+			<span>{data.siteName}</span>
+			<span>↗</span>
+		</section>
 	{/if}
-	<div class="font-medium">{data.title ?? data.url}</div>
+	<div class="text-xl font-medium text-white">{data.title ?? data.url}</div>
 </a>

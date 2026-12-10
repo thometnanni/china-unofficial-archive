@@ -8,7 +8,7 @@
 {#if data.media}
 	<img
 		src="{data.media.url}?imagesize=header"
-		alt={data.media.title || ''}
+		alt={data.media.alt || ''}
 		class="col-full -mb-30 h-[70vh] max-h-200 w-full bg-center object-cover"
 	/>
 {:else}

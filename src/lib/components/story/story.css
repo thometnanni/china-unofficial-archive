@@ -14,6 +14,9 @@
 	--color-type-exhibition: #ff9950;
 	--color-type-exhibition-dark: #d15700;
 
+	--color-type-book: #97fe6b;
+	--color-type-book-dark: #509e2f;
+
 	--color-type-periodical: #3ac7f3;
 	--color-type-periodical-dark: #0083ac;
 }
@@ -26,6 +29,11 @@
 [data-type='4835'] {
 	--color-accent: var(--color-type-exhibition);
 	--color-accent-dark: var(--color-type-exhibition-dark);
+}
+
+[data-type='4186'] {
+	--color-accent: var(--color-type-book);
+	--color-accent-dark: var(--color-type-book-dark);
 }
 
 [data-type='4184'],
@@ -166,6 +174,9 @@
 }
 .story-connectors circle {
 	fill: var(--color-accent);
+}
+.story-connectors stop {
+	stop-color: var(--color-accent);
 }
 
 /* Components */

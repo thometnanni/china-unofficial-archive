@@ -9,6 +9,18 @@
 
 	let { tree, notes } = $derived(parse(data.text, data.links));
 
+	const uid = $props.id();
+
+	/**
+	 * data-type for a note's card and the end of its connector:
+	 * archive items use their object type, external links the base type colour
+	 * (any data-type without its own rule), footnotes stay in the story colour
+	 */
+	const noteType = (note) => {
+		if (note.kind === 'item') return note.data?.objectType?.[0]?.id ?? 'item';
+		if (note.kind === 'external') return 'external';
+	};
+
 	/** vertical space between stacked marginalia items */
 	const GAP = 16;
 	/** radius of the circle at the start of each connector */
@@ -50,6 +62,7 @@
 				const r = lastRect(anchor);
 				return {
 					key: note.key,
+					type: noteType(note),
 					anchorX: r.right - origin.left,
 					anchorY: r.top - origin.top + 5,
 					top: r.top - origin.top,
@@ -83,13 +96,17 @@
 
 		tops = Object.fromEntries(items.map((item) => [item.key, item.top - asideTop]));
 		stackHeight = Math.max(0, prevBottom - asideTop);
-		paths = items.map((item) => {
+		paths = items.map((item, i) => {
 			const y = item.top + item.height / 2;
 			const mid = item.anchorX + (itemX - item.anchorX) / 2;
 			return {
 				key: item.key,
+				id: `${uid}-connector-${i}`,
+				type: item.type,
 				x: item.anchorX,
 				y: item.anchorY,
+				endX: itemX,
+				endY: y,
 				d: `M ${item.anchorX} ${item.anchorY} C ${mid} ${item.anchorY} ${mid} ${y} ${itemX} ${y}`
 			};
 		});
@@ -111,7 +128,19 @@
 <div bind:this={root} class="story-text relative col-main grid grid-cols-subgrid text-xl">
 	<svg class="story-connectors pointer-events-none absolute inset-0 hidden h-full w-full xl:block">
 		{#each paths as path (path.key)}
-			<path d={path.d} />
+			<!-- story accent at the anchor → the note's accent at its card (data-type on the last stop) -->
+			<linearGradient
+				id={path.id}
+				gradientUnits="userSpaceOnUse"
+				x1={path.x}
+				y1={path.y}
+				x2={path.endX}
+				y2={path.endY}
+			>
+				<stop offset="0" />
+				<stop offset="1" data-type={path.type} />
+			</linearGradient>
+			<path d={path.d} style:stroke="url(#{path.id})" />
 			<circle cx={path.x} cy={path.y} r={MARKER_RADIUS} />
 		{/each}
 	</svg>
@@ -129,6 +158,7 @@
 		{#each notes as note (note.key)}
 			<div
 				data-note={note.key}
+				data-type={noteType(note)}
 				class={measured ? 'absolute inset-x-0' : 'mb-4'}
 				style:top={measured ? `${tops[note.key] ?? 0}px` : undefined}
 			>

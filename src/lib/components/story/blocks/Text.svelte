@@ -25,6 +25,8 @@
 	const GAP = 16;
 	/** radius of the circle at the start of each connector */
 	const MARKER_RADIUS = 3;
+	/** connector gradient width relative to the text–marginalia gap, centred on the gap */
+	const GRADIENT_SCALE = 2;
 
 	let root = $state();
 	let textEl = $state();
@@ -93,6 +95,10 @@
 		}
 
 		const itemX = margin.left - origin.left;
+		const gapX = text.right - origin.left;
+		const overhang = ((itemX - gapX) * (GRADIENT_SCALE - 1)) / 2;
+		const gradientStart = gapX - overhang;
+		const gradientEnd = itemX + overhang;
 
 		tops = Object.fromEntries(items.map((item) => [item.key, item.top - asideTop]));
 		stackHeight = Math.max(0, prevBottom - asideTop);
@@ -105,8 +111,8 @@
 				type: item.type,
 				x: item.anchorX,
 				y: item.anchorY,
-				endX: itemX,
-				endY: y,
+				gradientStart,
+				gradientEnd,
 				d: `M ${item.anchorX} ${item.anchorY} C ${mid} ${item.anchorY} ${mid} ${y} ${itemX} ${y}`
 			};
 		});
@@ -128,14 +134,15 @@
 <div bind:this={root} class="story-text relative col-main grid grid-cols-subgrid text-xl">
 	<svg class="story-connectors pointer-events-none absolute inset-0 hidden h-full w-full xl:block">
 		{#each paths as path (path.key)}
-			<!-- story accent at the anchor → the note's accent at its card (data-type on the last stop) -->
+			<!-- horizontal, centred on the text–marginalia gap (GRADIENT_SCALE × its width):
+			     story accent before it, the note's accent after it (data-type on the last stop) -->
 			<linearGradient
 				id={path.id}
 				gradientUnits="userSpaceOnUse"
-				x1={path.x}
-				y1={path.y}
-				x2={path.endX}
-				y2={path.endY}
+				x1={path.gradientStart}
+				y1="0"
+				x2={path.gradientEnd}
+				y2="0"
 			>
 				<stop offset="0" />
 				<stop offset="1" data-type={path.type} />

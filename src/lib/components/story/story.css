@@ -26,6 +26,11 @@
 	--color-accent-dark: var(--color-type-base-dark);
 }
 
+[data-type='external'] {
+	--color-accent: var(--color-story);
+	--color-accent-dark: var(--color-story);
+}
+
 [data-type='4835'] {
 	--color-accent: var(--color-type-exhibition);
 	--color-accent-dark: var(--color-type-exhibition-dark);
@@ -186,6 +191,6 @@
 .story-card:hover dither-dither::part(original) {
 	display: block;
 }
-/* .story-card:hover dither-dither {
+.story-card:hover dither-dither {
 	z-index: 10;
-} */
+}

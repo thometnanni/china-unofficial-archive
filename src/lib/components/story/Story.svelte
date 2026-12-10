@@ -4,6 +4,7 @@
 	import Text from './blocks/Text.svelte';
 	import Gallery from './blocks/Gallery.svelte';
 	import Gradient from './components/Gradient.svelte';
+	import Quote from './blocks/Quote.svelte';
 
 	let item = $derived(page.data.item);
 	let type = $derived(item.objectType?.[0].id);
@@ -11,7 +12,8 @@
 	const components = {
 		header: Header,
 		text: Text,
-		gallery: Gallery
+		gallery: Gallery,
+		quote: Quote
 	};
 </script>
 

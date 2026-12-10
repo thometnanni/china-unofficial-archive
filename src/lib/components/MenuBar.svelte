@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 
 	let showMenu = $state(false);
+	let isStory = $derived(page.data.item?.story != null);
 
 	let lang = $derived(getLocale());
 
@@ -19,21 +20,33 @@
 
 <nav class="absolute z-50 flex w-full justify-between p-2 text-xl">
 	<section class="flex items-start gap-2">
-		<div class="w-37.5 max-w-[calc(100vw-160px)] border border-brand bg-white">
+		<div
+			class="w-37.5 max-w-[calc(100vw-160px)] border border-brand bg-white"
+			class:border-transparent={isStory}
+		>
 			<a href="/"><Logo /></a>
 		</div>
 
-		<a class="button hidden sm:block" href={localizeHref('/archive')}>
+		<a
+			class="button hidden sm:block"
+			class:!border-transparent={isStory}
+			href={localizeHref('/archive')}
+		>
 			{m.nav_explore()}
 		</a>
 
-		<a class="button hidden sm:block" href={localizeHref('/archive?view=creator')}>
+		<a
+			class="button hidden sm:block"
+			class:!border-transparent={isStory}
+			href={localizeHref('/archive?view=creator')}
+		>
 			{m.nav_creators()}
 		</a>
 
 		<a
 			target="_blank"
 			class="button hidden sm:block"
+			class:!border-transparent={isStory}
 			href="https://chinaunofficialarchives.substack.com/"
 		>
 			{m.nav_newsletter()}
@@ -43,18 +56,21 @@
 		<div class="flex items-center gap-2">
 			<button
 				class="custom-outline {lang === 'zh-cn' ? 'is-active' : ''}"
+				class:!border-transparent={isStory}
 				onclick={() => setLocale('zh-cn')}
 			>
 				{m.lang(null, { locale: 'zh-cn' })}
 			</button>
 			<button
 				class="custom-outline {lang === 'zh-hk' ? 'is-active' : ''}"
+				class:!border-transparent={isStory}
 				onclick={() => setLocale('zh-hk')}
 			>
 				{m.lang(null, { locale: 'zh-hk' })}
 			</button>
 			<button
 				class="custom-outline {lang === 'en' ? 'is-active' : ''}"
+				class:!border-transparent={isStory}
 				onclick={() => setLocale('en')}
 			>
 				{m.lang(null, { locale: 'en' })}

@@ -7,6 +7,7 @@
 	import Meta from '#lib/components/Meta.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import Details from '#lib/components/Details.svelte';
+	import Story from '#lib/components/story/Story.svelte';
 
 	let { item, seo = {} } = $derived(page.data);
 </script>
@@ -14,10 +15,13 @@
 <Meta title={seo.title} description={seo.description} image={seo.image} />
 
 <MenuBar />
-<Hero />
-<Item {item} />
+{#if !item.story}
+	<Hero />
+	<Item {item} />
 
-<Details />
-<Archive />
-
+	<Details />
+	<Archive />
+{:else}
+	<Story />
+{/if}
 <Footer />

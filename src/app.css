@@ -13,6 +13,9 @@
 @import '@ibm/plex-sans-tc/fonts/split/woff2/hinted/IBMPlexSansTC-Regular.css';
 @import '@ibm/plex-sans-tc/fonts/split/woff2/hinted/IBMPlexSansTC-Medium.css';
 
+@import './base.css';
+@import './lib/components/story/story.css';
+
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
@@ -68,52 +71,6 @@
 
 	--breakpoint-xs: 20rem;
 	--grid-cell-size: 80px;
-}
-
-html,
-body {
-	overscroll-behavior-y: none;
-	/* -webkit-font-smoothing: none; */
-	text-rendering: optimizeSpeed;
-	-webkit-font-smoothing: antialiased;
-}
-
-:root {
-	font-family: var(--font-sans);
-	--lh-tight: 1.29;
-	text-rendering: geometricPrecision;
-
-	--gap: 2rem;
-	--sidePadding: 2rem;
-	--innerMax: 1640px;
-	--effectiveWidth: min(100vw, var(--innerMax));
-	--cardMax: 420px;
-	--cardSize: calc(var(--effectiveWidth) - 2 * var(--sidePadding));
-}
-:lang(zh) {
-	--lh-tight: 1.29;
-	--font-sans: var(--font-sans-zh-cn);
-}
-:lang(zh-hk) {
-	--font-sans: var(--font-sans-zh-hk);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-	font-weight: 400;
-}
-
-strong,
-b {
-	font-weight: 500;
-}
-
-::selection {
-	background-color: var(--color-brand-yellow);
-	color: var(--color-brand-black);
 }
 
 /* Card sizes */

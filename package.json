@@ -39,7 +39,10 @@
 		"@ibm/plex-sans-sc": "^1.1.0",
 		"@ibm/plex-sans-tc": "^1.1.1",
 		"@inlang/paraglide-js": "^2.0.0",
+		"@krisenstab/dither-dither": "^2.3.0",
 		"isomorphic-dompurify": "^3.19.0",
+		"mdast-util-from-markdown": "^2.1.0",
+		"micromark-core-commonmark": "^2.0.4",
 		"pdfjs-dist": "^5.4.149"
 	},
 	"imports": {
@@ -48,5 +51,11 @@
 	},
 	"overrides": {
 		"postcss-selector-parser": "7.1.6"
+	},
+	"allowScripts": {
+		"@ibm/plex-sans": false,
+		"@ibm/plex-sans-sc": false,
+		"@ibm/plex-sans-tc": false,
+		"fsevents@2.3.3": true
 	}
 }

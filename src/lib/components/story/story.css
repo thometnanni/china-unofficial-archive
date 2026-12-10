@@ -1,0 +1,244 @@
+/* Theme */
+
+@theme {
+	--color-story: #433574;
+	--color-text: var(--color-black);
+	--color-background: var(--color-white);
+
+	--color-accent: #94b1ff;
+	--color-accent-dark: #415daa;
+
+	--color-type-base: #94b1ff;
+	--color-type-base-dark: #415daa;
+
+	--color-type-exhibition: #ff9950;
+	--color-type-exhibition-dark: #d15700;
+
+	--color-type-book: #97fe6b;
+	--color-type-book-dark: #509e2f;
+
+	--color-type-periodical: #3ac7f3;
+	--color-type-periodical-dark: #0083ac;
+}
+
+[data-type] {
+	--color-accent: var(--color-type-base);
+	--color-accent-dark: var(--color-type-base-dark);
+}
+
+[data-type='external'] {
+	--color-accent: var(--color-story);
+	--color-accent-dark: var(--color-story);
+}
+
+[data-type='4835'] {
+	--color-accent: var(--color-type-exhibition);
+	--color-accent-dark: var(--color-type-exhibition-dark);
+}
+
+[data-type='4186'] {
+	--color-accent: var(--color-type-book);
+	--color-accent-dark: var(--color-type-book-dark);
+}
+
+[data-type='4184'],
+[data-type='4561'] {
+	--color-accent: var(--color-type-periodical);
+	--color-accent-dark: var(--color-type-periodical-dark);
+}
+
+::selection {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 70%);
+	color: inherit;
+}
+
+/* Grid
+ *
+ * Named spans (use the col-* utilities below):
+ *   text   – reading column (x 150, w 750)
+ *   margin – marginalia (75 gap, w 350)
+ *   main   – text + margin
+ *   wide   – main + bleed (50) on the left
+ *   full   – edge to edge
+ *
+ * Outer tracks: the left one is never wider than the right one. While space is short
+ * the content is centred (both outer tracks equal, down to --story-pad); once the left
+ * track reaches its cap (x 150 for the text), extra width goes to the right.
+ * Below md the bleed collapses (wide = main) and the marginalia shrinks to a 25px peek at the
+ * right edge; tapping it opens it as an overlay (see "Marginalia peek" below).
+ */
+
+.story-grid {
+	--story-pad: 1rem;
+	--story-left: 150px;
+	--story-bleed: 50px;
+	--story-text: 750px;
+	/* text–marginalia gap: 75px from 1280px (xl) up, shrinking linearly to 50px at 768px (md);
+	   100% is the grid's width (resolved where the variable is used, in the grid template) */
+	--story-gap: clamp(50px, 50px + (100% - 768px) * (75 - 50) / (1280 - 768), 75px);
+	/* marginalia: 350px from 1280px up, shrinking linearly to 250px at 768px (same as the gap) */
+	--story-margin: clamp(250px, 250px + (100% - 768px) * (350 - 250) / (1280 - 768), 350px);
+	/* minimum of the right outer track */
+	--story-right: var(--story-pad);
+	/* card width when the marginalia only peeks (below md) and is opened as an overlay */
+	--story-margin-open: min(350px, 100vw - 3rem);
+	/* space between an opened item and the right screen edge */
+	--story-open-gap: 25px;
+
+	/* everything between the two outer tracks, at full size */
+	--story-content: calc(
+		var(--story-bleed) + var(--story-text) + var(--story-gap) + var(--story-margin)
+	);
+	/* left track: half the leftover space (so it matches the right track), at least the
+	   padding, at most the left offset – only then does the extra width go to the right */
+	--story-outer: clamp(
+		var(--story-pad),
+		(100% - var(--story-content)) / 2,
+		var(--story-left) - var(--story-bleed)
+	);
+
+	display: grid;
+	grid-template-columns:
+		[full-start] var(--story-outer)
+		[wide-start header-start] var(--story-bleed)
+		[main-start text-start] minmax(0, var(--story-text))
+		[text-end] var(--story-gap)
+		[margin-start] minmax(0, var(--story-margin))
+		[margin-end main-end wide-end] minmax(var(--story-right), 1fr)
+		[full-end header-end];
+}
+
+@media (width < 48rem) {
+	.story-grid {
+		--story-left: var(--story-pad);
+		--story-bleed: 0px;
+		/* the marginalia never disappears: 25px of it peek in at the right edge */
+		--story-gap: var(--story-pad);
+		--story-margin: 25px;
+		--story-right: 0px;
+	}
+}
+
+.story-block {
+	grid-column: full;
+	display: grid;
+	grid-template-columns: subgrid;
+}
+
+.story-block + .story-block {
+	margin-top: calc(var(--spacing) * 15);
+}
+
+@utility col-header {
+	grid-column: header;
+}
+@utility col-text {
+	grid-column: text;
+}
+@utility col-margin {
+	grid-column: margin;
+}
+@utility col-main {
+	grid-column: main;
+}
+@utility col-wide {
+	grid-column: wide;
+}
+@utility col-full {
+	grid-column: full;
+}
+
+/* Text block */
+.story-text p + p {
+	margin-top: 1em;
+}
+.story-text .paragraphs a {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 75%);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.story-text .paragraphs a:hover {
+	background-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+}
+
+.story-text em {
+	font-style: normal;
+	background-color: color-mix(in srgb, var(--color-accent), transparent 75%);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+.story-anchor {
+	display: inline-block;
+	width: 0.4em;
+	height: 0.4em;
+	margin-left: 0.15em;
+	border-radius: 50%;
+	background: var(--color-accent);
+	vertical-align: 0.1em;
+}
+/* the connector's circle marks the footnote: the anchor is an invisible, text-high point
+   so its top lines up like a link's */
+.story-anchor {
+	width: 0;
+	height: 1em;
+	margin: 0;
+	background: none;
+	vertical-align: text-top;
+}
+.story-connectors {
+	overflow: visible;
+}
+.story-connectors path {
+	fill: none;
+	stroke: var(--color-accent);
+	stroke-width: 1;
+}
+.story-connectors circle {
+	fill: var(--color-accent);
+}
+.story-connectors stop {
+	stop-color: var(--color-accent);
+}
+
+/* Marginalia peek (below md)
+ * The margin track is 25px wide. Each item keeps its open width and is clipped to its first
+ * 25px (clip-path also limits where it can be tapped). Text.svelte sets data-open on the
+ * tapped item: it slides left over the text. The text block clips the items' overflow on the
+ * right, so the page never scrolls sideways.
+ */
+@media (width < 48rem) {
+	.story-text {
+		overflow-x: clip;
+	}
+	.story-marginalia > [data-note] {
+		right: auto;
+		width: var(--story-margin-open);
+		clip-path: inset(0 calc(100% - var(--story-margin)) 0 0);
+		transition:
+			translate 0.15s ease-out,
+			clip-path 0.15s ease-out;
+	}
+	.story-marginalia > [data-note][data-open] {
+		z-index: 20;
+		clip-path: inset(0 0 0 0);
+		translate: calc(-1 * (var(--story-margin-open) - var(--story-margin) + var(--story-open-gap))) 0;
+	}
+}
+@media (width < 48rem) and (prefers-reduced-motion: reduce) {
+	.story-marginalia > [data-note] {
+		transition: none;
+	}
+}
+
+/* Components */
+.story-card:hover dither-dither::part(dither) {
+	display: none;
+}
+.story-card:hover dither-dither::part(original) {
+	display: block;
+}
+.story-card:hover dither-dither {
+	z-index: 10;
+}

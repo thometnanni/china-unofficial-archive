@@ -5,6 +5,7 @@
 	import Gallery from './blocks/Gallery.svelte';
 	import Gradient from './components/Gradient.svelte';
 	import Quote from './blocks/Quote.svelte';
+	import Media from './blocks/Media.svelte';
 
 	let item = $derived(page.data.item);
 	let type = $derived(item.objectType?.[0].id);
@@ -13,7 +14,8 @@
 		header: Header,
 		text: Text,
 		gallery: Gallery,
-		quote: Quote
+		quote: Quote,
+		media: Media
 	};
 </script>
 

@@ -9,8 +9,8 @@
 <!-- the tinted background is for inline images/videos; the card brings its own -->
 <section
 	class={[
-		'col-text',
 		inline && 'bg-accent/10',
+		data.layout === 'default' && 'col-text',
 		data.layout === 'wider' && 'col-wide',
 		data.layout === 'full' && 'col-full'
 	]}
@@ -19,7 +19,12 @@
 		<img src="{data.media.url}?imagesize=inline" alt={data.media.alt} />
 	{:else if data.media?.type === 'video'}
 		<!-- svelte-ignore a11y_media_has_caption -->
-		<video src="{data.media.url}?imagesize=inline"></video>
+		<video
+			controls
+			src={data.media.url}
+			poster="{data.media.thumbnail}?imagesize=inline"
+			class="w-full"
+		></video>
 		<!-- {:else if data.media?.type === 'pdf'} -->
 	{:else if data.media}
 		<Card href={data.media.url} thumbnail={data.media.thumbnail} external>

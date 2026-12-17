@@ -32,6 +32,12 @@
 			allowfullscreen
 		></iframe>
 	{:else if isVideoFile && file}
-		<video src={file} controls playsinline class="asppect-video h-[100%]"></video>
+		<video
+			src={file}
+			controls
+			playsinline
+			class="asppect-video h-[100%]"
+			poster="{media?.thumbnailLarge}?imagesize=gallery-horizontal"
+		></video>
 	{/if}
 </section>
